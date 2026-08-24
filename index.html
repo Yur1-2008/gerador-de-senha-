@@ -1,0 +1,342 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Start by Alura - Segurança & Análise Web</title>
+    <style>
+        /* CSS RESPONSIVO E ESTILIZAÇÃO */
+        :root {
+            --bg-color: #0f172a;
+            --card-bg: #1e293b;
+            --accent: #6366f1;
+            --text-color: #f8fafc;
+            --text-muted: #94a3b8;
+            --success: #22c55e;
+            --warning: #eab308;
+            --danger: #ef4444;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            line-height: 1.6;
+            padding: 20px;
+        }
+
+        header {
+            text-align: center;
+            margin-bottom: 40px;
+        }
+
+        header h1 {
+            color: var(--accent);
+            margin-bottom: 10px;
+        }
+
+        .container {
+            max-width: 1000px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 30px;
+        }
+
+        /* Layout Responsivo: 2 colunas em telas maiores */
+        @media (min-width: 768px) {
+            .container {
+                grid-template-columns: 1fr 1fr;
+            }
+            .full-width {
+                grid-column: span 2;
+            }
+        }
+
+        .card {
+            background-color: var(--card-bg);
+            padding: 25px;
+            border-radius: 12px;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.3);
+        }
+
+        .card h2 {
+            margin-bottom: 15px;
+            font-size: 1.3rem;
+            border-bottom: 2px solid var(--accent);
+            padding-bottom: 5px;
+        }
+
+        /* Formulários e Inputs */
+        .input-group {
+            margin-bottom: 15px;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 5px;
+            color: var(--text-muted);
+        }
+
+        input[type="text"] {
+            width: 100%;
+            padding: 10px;
+            border-radius: 6px;
+            border: 1px solid #334155;
+            background: #0f172a;
+            color: #fff;
+            font-size: 1rem;
+        }
+
+        button {
+            background-color: var(--accent);
+            color: white;
+            border: none;
+            padding: 10px 15px;
+            border-radius: 6px;
+            cursor: pointer;
+            font-weight: bold;
+            transition: background 0.2s;
+        }
+
+        button:hover {
+            opacity: 0.9;
+        }
+
+        /* Barra de Força da Senha */
+        .meter {
+            height: 10px;
+            background: #334155;
+            border-radius: 5px;
+            margin-top: 10px;
+            overflow: hidden;
+        }
+
+        .meter-fill {
+            height: 100%;
+            width: 0%;
+            transition: width 0.3s, background-color 0.3s;
+        }
+
+        .stats-box {
+            margin-top: 15px;
+            background: rgba(0,0,0,0.2);
+            padding: 10px;
+            border-radius: 6px;
+            font-size: 0.9rem;
+        }
+
+        /* Tabela Comparativa de Sites */
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 15px;
+        }
+
+        th, td {
+            padding: 12px;
+            text-align: left;
+            border-bottom: 1px solid #334155;
+        }
+
+        th {
+            background-color: #0f172a;
+            color: var(--accent);
+        }
+
+        .badge {
+            padding: 4px 8px;
+            border-radius: 4px;
+            font-size: 0.8rem;
+            font-weight: bold;
+        }
+
+        .badge-good { background: var(--success); color: #000; }
+        .badge-medium { background: var(--warning); color: #000; }
+        .badge-bad { background: var(--danger); color: #fff; }
+    </style>
+</head>
+<body>
+
+    <header>
+        <h1>Painel de Segurança & Análise Web</h1>
+        <p>Projeto Integrado - Start by Alura</p>
+    </header>
+
+    <div class="container">
+
+        <!-- MÓDULO 1: Verificador e Análise Matemática de Senhas -->
+        <section class="card">
+            <h2>1. Analisador de Senhas (Matemática)</h2>
+            <div class="input-group">
+                <label for="passwordInput">Digite sua senha:</label>
+                <input type="text" id="passwordInput" placeholder="Ex: A1b2C3d4!" oninput="analisarSenha()">
+            </div>
+
+            <div class="meter">
+                <div id="meterFill" class="meter-fill"></div>
+            </div>
+
+            <div class="stats-box">
+                <p><strong>Comprimento (L):</strong> <span id="lengthVal">0</span> caracteres</p>
+                <p><strong>Tamanho do Alfabeto (R):</strong> <span id="poolVal">0</span> opções de caracteres</p>
+                <p><strong>Entropia Matemática ($E = L \times \log_2(R)$):</strong> <span id="entropyVal">0</span> bits</p>
+                <p><strong>Combinações Possíveis ($R^L$):</strong> <span id="combinationsVal">0</span></p>
+                <p><strong>Nível de Segurança:</strong> <span id="statusVal">Muito Fraca</span></p>
+            </div>
+        </section>
+
+        <!-- MÓDULO 2: Gerador de Senhas Seguras -->
+        <section class="card">
+            <h2>2. Gerador de Senhas Seguras</h2>
+            <p style="color: var(--text-muted); margin-bottom: 15px;">Gere uma senha com alta entropia baseada nos princípios de segurança.</p>
+           
+            <button onclick="gerarSenhaSegura()">Gerar Senha Forte</button>
+           
+            <div class="input-group" style="margin-top: 15px;">
+                <input type="text" id="generatedPassword" readonly placeholder="Sua senha aparecerá aqui">
+            </div>
+        </section>
+
+        <!-- MÓDULO 3: Comparação Crítica de Sites -->
+        <section class="card full-width">
+            <h2>3. Análise e Comparação Crítica de Websites</h2>
+            <p style="color: var(--text-muted);">Comparativo de usabilidade, segurança e princípios de desenvolvimento entre abordagens de sites:</p>
+           
+            <div style="overflow-x: auto;">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Critério</th>
+                            <th>Site A (Antigo/Legado)</th>
+                            <th>Site B (Moderno/Seguro)</th>
+                            <th>Avaliação Crítica</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><strong>Responsividade</strong></td>
+                            <td>Layout fixo em pixels</td>
+                            <td>Media Queries & Flexbox/Grid</td>
+                            <td><span class="badge badge-good">Site B</span> adapta-se a celulares e desktops.</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Armazenamento de Senhas</strong></td>
+                            <td>Texto puro / Criptografia fraca (MD5)</td>
+                            <td>Hash seguro com Salt (Bcrypt/Argon2)</td>
+                            <td><span class="badge badge-good">Site B</span> impede vazamento imediato em invasões.</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Políticas de Senha</strong></td>
+                            <td>Sem limites de tamanho mínimo</td>
+                            <td>Validação de entropia e caracteres mistos</td>
+                            <td><span class="badge badge-good">Site B</span> exige senhas matematicamente difíceis de quebrar.</td>
+                        </tr>
+                        <tr>
+                            <td><strong>UX & Performance</strong></td>
+                            <td>Recarregamento total de página</td>
+                            <td>Interface dinâmica com JS moderno</td>
+                            <td><span class="badge badge-good">Site B</span> oferece respostas visuais instantâneas.</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+    </div>
+
+    <!-- JAVASCRIPT: LÓGICA E MATEMÁTICA -->
+    <script>
+        function analisarSenha() {
+            const password = document.getElementById('passwordInput').value;
+            const length = password.length;
+           
+            if (length === 0) {
+                resetStats();
+                return;
+            }
+
+            // Calculando o tamanho do conjunto de caracteres (R)
+            let poolSize = 0;
+            const hasLower = /[a-z]/.test(password);
+            const hasUpper = /[A-Z]/.test(password);
+            const hasNumber = /[0-9]/.test(password);
+            const hasSpecial = /[^a-zA-Z0-9]/.test(password);
+
+            if (hasLower) poolSize += 26;
+            if (hasUpper) poolSize += 26;
+            if (hasNumber) poolSize += 10;
+            if (hasSpecial) poolSize += 32;
+
+            // Princípio Matemático: Entropia em bits = L * log2(R)
+            const entropy = poolSize > 0 ? (length * Math.log2(poolSize)) : 0;
+            const combinations = poolSize > 0 ? Math.pow(poolSize, length) : 0;
+
+            // Atualiza Interface
+            document.getElementById('lengthVal').innerText = length;
+            document.getElementById('poolVal').innerText = poolSize;
+            document.getElementById('entropyVal').innerText = entropy.toFixed(2);
+            document.getElementById('combinationsVal').innerText = combinations.toExponential(2);
+
+            // Determinar nível de segurança baseado na entropia
+            const meterFill = document.getElementById('meterFill');
+            const statusVal = document.getElementById('statusVal');
+
+            if (entropy < 28) {
+                meterFill.style.width = '25%';
+                meterFill.style.backgroundColor = 'var(--danger)';
+                statusVal.innerText = 'Muito Fraca (Vulnerável a Brute Force)';
+                statusVal.style.color = 'var(--danger)';
+            } else if (entropy < 50) {
+                meterFill.style.width = '50%';
+                meterFill.style.backgroundColor = 'var(--warning)';
+                statusVal.innerText = 'Média';
+                statusVal.style.color = 'var(--warning)';
+            } else if (entropy < 75) {
+                meterFill.style.width = '75%';
+                meterFill.style.backgroundColor = '#3b82f6';
+                statusVal.innerText = 'Forte';
+                statusVal.style.color = '#3b82f6';
+            } else {
+                meterFill.style.width = '100%';
+                meterFill.style.backgroundColor = 'var(--success)';
+                statusVal.innerText = 'Excelente (Muito Segura)';
+                statusVal.style.color = 'var(--success)';
+            }
+        }
+
+        function resetStats() {
+            document.getElementById('lengthVal').innerText = '0';
+            document.getElementById('poolVal').innerText = '0';
+            document.getElementById('entropyVal').innerText = '0';
+            document.getElementById('combinationsVal').innerText = '0';
+            document.getElementById('statusVal').innerText = 'Muito Fraca';
+            document.getElementById('statusVal').style.color = 'inherit';
+            document.getElementById('meterFill').style.width = '0%';
+        }
+
+        function gerarSenhaSegura() {
+            const chars = "abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789!@#$%^&*()_+-=[]{}|";
+            let password = "";
+            // Garante comprimento mínimo de 16 para alta entropia
+            for (let i = 0; i < 16; i++) {
+                const randomIndex = Math.floor(Math.random() * chars.length);
+                password += chars[randomIndex];
+            }
+           
+            const genInput = document.getElementById('generatedPassword');
+            genInput.value = password;
+           
+            // Copia para o campo de teste para validação imediata
+            document.getElementById('passwordInput').value = password;
+            analisarSenha();
+        }
+    </script>
+</body>
+</html>
